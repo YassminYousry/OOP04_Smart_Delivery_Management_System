@@ -155,6 +155,21 @@ namespace Smart_Delivery_Managment_System
                 break;
             }
 
+            // status
+            Console.WriteLine("Choose Shipment Status:");
+            Console.WriteLine("1. Ready");
+            Console.WriteLine("2. Out For Delivery");
+            Console.WriteLine("3. Delivered");
+
+            int statusChoice;
+            while (!int.TryParse(Console.ReadLine(), out statusChoice) ||
+                   statusChoice < 1 || statusChoice > 3)
+            {
+                Console.Write("Invalid choice. Enter 1, 2, or 3: ");
+            }
+
+            ShipmentStatus status = (ShipmentStatus)statusChoice;
+
             try
             {
                 DeliveryAddress address =
@@ -166,7 +181,8 @@ namespace Smart_Delivery_Managment_System
                         description,
                         weight,
                         deliveryFee,
-                        address);
+                        address,
+                        status);
 
                 if (center.AddShipment(standardShipment))
                     Console.WriteLine("Standard Shipment added successfully.");
@@ -321,6 +337,20 @@ namespace Smart_Delivery_Managment_System
                 break;
             }
 
+            // status
+            Console.WriteLine("Choose Shipment Status:");
+            Console.WriteLine("1. Ready");
+            Console.WriteLine("2. Out For Delivery");
+            Console.WriteLine("3. Delivered");
+
+            while (!int.TryParse(Console.ReadLine(), out statusChoice) ||
+                   statusChoice < 1 || statusChoice > 3)
+            {
+                Console.Write("Invalid choice. Enter 1, 2, or 3: ");
+            }
+
+            status = (ShipmentStatus)statusChoice;
+
             // Create DeliveryAddress and ExpressShipment objects and add to center
             try
             {
@@ -334,7 +364,8 @@ namespace Smart_Delivery_Managment_System
                         weight,
                         deliveryFee,
                         address,
-                        extraFee);
+                        extraFee,
+                        status);
 
                 if (center.AddShipment(expressShipment))
                     Console.WriteLine("Express Shipment added successfully.");
@@ -500,6 +531,20 @@ namespace Smart_Delivery_Managment_System
                 break;
             }
 
+            // status
+            Console.WriteLine("Choose Shipment Status:");
+            Console.WriteLine("1. Ready");
+            Console.WriteLine("2. Out For Delivery");
+            Console.WriteLine("3. Delivered");
+
+            while (!int.TryParse(Console.ReadLine(), out statusChoice) ||
+                   statusChoice < 1 || statusChoice > 3)
+            {
+                Console.Write("Invalid choice. Enter 1, 2, or 3: ");
+            }
+
+            status = (ShipmentStatus)statusChoice;
+
             try
             {
                 DeliveryAddress address =
@@ -513,7 +558,7 @@ namespace Smart_Delivery_Managment_System
                         deliveryFee,
                         address,
                         destinationCountry,
-                        customsFee);
+                        customsFee, status);
 
                 if (center.AddShipment(InternationalShipment))
                     Console.WriteLine("International Shipment added successfully.");
@@ -562,7 +607,7 @@ namespace Smart_Delivery_Managment_System
 
             #region Mixed Shipment Array (k)
 
-            Shipment[] shipments ={center[0],center[1],center[2]};
+            Shipment[] shipments = { center[0], center[1], center[2] };
 
             Console.WriteLine("\n--- Mixed Shipment Array ---");
 

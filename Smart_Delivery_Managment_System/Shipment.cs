@@ -14,6 +14,8 @@ namespace Smart_Delivery_Managment_System
         #endregion
 
         #region Properties
+        public ShipmentStatus Status { get; set; }
+
         // public getter and setter for destination
         public DeliveryAddress Destination { get; set; }
 
@@ -98,7 +100,8 @@ namespace Smart_Delivery_Managment_System
                          string description,
                          decimal weight,
                          decimal deliveryFee,
-                         DeliveryAddress destination)
+                         DeliveryAddress destination,
+                         ShipmentStatus status)
         {
             if (string.IsNullOrWhiteSpace(trackingCode))
                 throw new ArgumentException("Tracking code cannot be null, empty, or whitespace.");
@@ -107,6 +110,7 @@ namespace Smart_Delivery_Managment_System
 
             Description = description;
             Weight = weight;
+            Status = status;
 
             if (deliveryFee <= 0)
                 throw new ArgumentOutOfRangeException(nameof(deliveryFee),

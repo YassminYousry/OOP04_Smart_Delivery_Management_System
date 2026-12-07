@@ -41,7 +41,7 @@ namespace Smart_Delivery_Managment_System
         #endregion
 
         #region Constructors
-        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee) : base(trackingCode, description, weight, deliveryFee, destination)
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee, ShipmentStatus status) : base(trackingCode, description, weight, deliveryFee, destination, status)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
@@ -61,8 +61,10 @@ namespace Smart_Delivery_Managment_System
         {
             Console.WriteLine("=== International Shipment ===");
             Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
             Console.WriteLine($"Description: {Description}");
             Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Destination: {Destination}");
             Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee}");

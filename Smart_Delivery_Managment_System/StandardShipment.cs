@@ -11,7 +11,8 @@ namespace Smart_Delivery_Managment_System
                          string description,
                          decimal weight,
                          decimal deliveryFee,
-                         DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
+                         DeliveryAddress destination,
+                         ShipmentStatus status) : base(trackingCode, description, weight, deliveryFee, destination, status)
         {
         }
 
@@ -23,8 +24,10 @@ namespace Smart_Delivery_Managment_System
         {
             Console.WriteLine("=== Standard Shipment ===");
             Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
             Console.WriteLine($"Description: {Description}");
             Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Destination: {Destination}");
             Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
             Console.WriteLine($"Destination: {Destination.GetFullAddress()}");

@@ -31,7 +31,7 @@ namespace Smart_Delivery_Managment_System
                          string description,
                          decimal weight,
                          decimal deliveryFee,
-                         DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
+                         DeliveryAddress destination, decimal extraFee, ShipmentStatus status) : base(trackingCode, description, weight, deliveryFee, destination, status)
         {
             ExtraFee = extraFee;
         }
@@ -50,8 +50,10 @@ namespace Smart_Delivery_Managment_System
         {
             Console.WriteLine("=== Express Shipment ===");
             Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
             Console.WriteLine($"Description: {Description}");
             Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Destination: {Destination}");
             Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Extra Fee: {ExtraFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
