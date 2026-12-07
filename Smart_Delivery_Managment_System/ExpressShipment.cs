@@ -49,7 +49,10 @@ namespace Smart_Delivery_Managment_System
         public override void PrintShipment()
         {
             Console.WriteLine("=== Express Shipment ===");
-            base.PrintShipment();
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Extra Fee: {ExtraFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }

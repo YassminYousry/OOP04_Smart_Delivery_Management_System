@@ -60,7 +60,10 @@ namespace Smart_Delivery_Managment_System
         public override void PrintShipment()
         {
             Console.WriteLine("=== International Shipment ===");
-            base.PrintShipment();
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");

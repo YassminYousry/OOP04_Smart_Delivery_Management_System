@@ -14,13 +14,20 @@ namespace Smart_Delivery_Managment_System
                          DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
+
+        public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
         #endregion
 
         #region Methods
         public override void PrintShipment()
         {
             Console.WriteLine("=== Standard Shipment ===");
-            base.PrintShipment();
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         }
         #endregion
 
