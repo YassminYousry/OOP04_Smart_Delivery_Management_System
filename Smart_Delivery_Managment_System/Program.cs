@@ -619,6 +619,20 @@ namespace Smart_Delivery_Managment_System
 
             #endregion
 
+            #region Print Tracking Status of Every Shipment
+
+            Console.WriteLine("\n--- Tracking Statuses ---");
+            center.PrintTrackingStatuses();
+
+            #endregion
+
+            #region Print Insurance Costs of Every Shipment
+
+            Console.WriteLine("\n--- Insurance Costs ---");
+            center.PrintInsuranceCosts();
+
+            #endregion
+
         }
     }
 }

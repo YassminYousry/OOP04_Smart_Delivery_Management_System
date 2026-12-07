@@ -8,7 +8,7 @@ namespace Smart_Delivery_Managment_System
     {
         public static void PrintShipment(ITrackable shipment)
         {
-            Console.WriteLine(shipment.GetTrackingStatus());
+            shipment.GetTrackingStatus();
         }
 
         public static void PrintInsurance(IInsurable shipment)

@@ -15,7 +15,7 @@ namespace Smart_Delivery_Managment_System
             string destinationCountry,
             decimal customsFee)
            : base(trackingCode, description, weight, deliveryFee,
-              destination, destinationCountry, customsFee)
+              destination, destinationCountry, customsFee, ShipmentStatus.Ready)
         {
         }
 

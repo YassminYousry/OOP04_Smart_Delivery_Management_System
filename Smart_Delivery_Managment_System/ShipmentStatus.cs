@@ -8,6 +8,7 @@ namespace Smart_Delivery_Managment_System
     {
         Ready = 1,
         OutForDelivery,
-        Delivered
+        Delivered,
+        Completed
     }
 }
