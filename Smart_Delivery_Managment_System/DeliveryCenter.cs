@@ -154,6 +154,28 @@ namespace Smart_Delivery_Managment_System
             }
         }
 
+        public void PrintTrackingStatuses()
+        {
+            foreach (Shipment shipment in shipments)
+            {
+                if (shipment is ITrackable trackable)
+                {
+                    DeliveryReport.PrintShipment(trackable);
+                }
+            }
+        }
+
+        public void PrintInsuranceCosts()
+        {
+            foreach (Shipment shipment in shipments)
+            {
+                if (shipment is IInsurable insurable)
+                {
+                    DeliveryReport.PrintInsurance(insurable);
+                }
+            }
+        }
+
         #endregion
     }
 }
