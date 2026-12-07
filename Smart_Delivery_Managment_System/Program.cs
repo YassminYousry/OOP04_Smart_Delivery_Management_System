@@ -633,6 +633,26 @@ namespace Smart_Delivery_Managment_System
 
             #endregion
 
+            #region Store Shipments in ITrackable[] and Print Statuses
+
+            ITrackable[] trackableShipments =
+            {
+                 center[0] as ITrackable,
+                 center[1] as ITrackable,
+                 center[2] as ITrackable
+            };
+
+            Console.WriteLine("\n--- Tracking Statuses ---");
+
+            foreach (ITrackable t in trackableShipments)
+            {
+                t.GetTrackingStatus();
+            }
+
+            #endregion
+
+
+
         }
     }
 }
