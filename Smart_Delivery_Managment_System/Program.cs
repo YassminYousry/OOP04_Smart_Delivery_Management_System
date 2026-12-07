@@ -651,6 +651,26 @@ namespace Smart_Delivery_Managment_System
 
             #endregion
 
+            #region Store Shipments in IInsurable[] and Print Statuses
+
+            IInsurable[] insurableShipments =
+            {
+                 center[0] as IInsurable,
+                 center[1] as IInsurable,
+                 center[2] as IInsurable
+            };
+
+            Console.WriteLine("\n--- Insurance Costs ---");
+
+            foreach (IInsurable i in insurableShipments)
+            {
+                Console.WriteLine($"Insurance Cost: {i.CalculateInsurance()}");
+            }
+
+            #endregion
+
+
+
 
 
         }
