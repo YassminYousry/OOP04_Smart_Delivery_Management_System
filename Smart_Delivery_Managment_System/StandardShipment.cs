@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    internal class StandardShipment : Shipment
+    internal class StandardShipment : Shipment, ITrackable, IInsurable
     {
         #region Constructors
         public StandardShipment(string trackingCode,
@@ -17,6 +17,8 @@ namespace Smart_Delivery_Managment_System
         }
 
         public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
+
+      
         #endregion
 
         #region Methods
@@ -30,7 +32,19 @@ namespace Smart_Delivery_Managment_System
             Console.WriteLine($"Destination: {Destination}");
             Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Insurance: {CalculateInsurance()}");
+            Console.WriteLine();
+        }
+
+        public string GetTrackingStatus()
+        {
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
+            return Status.ToString();
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.05m;
         }
         #endregion
 

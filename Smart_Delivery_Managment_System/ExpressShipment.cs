@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipment, ITrackable, IInsurable
     {
         #region Fields
         private decimal extraFee;
@@ -57,6 +57,19 @@ namespace Smart_Delivery_Managment_System
             Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Extra Fee: {ExtraFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Insurance: {CalculateInsurance()}");
+            Console.WriteLine();
+        }
+
+        public string GetTrackingStatus()
+        {
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
+            return Status.ToString();
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
         }
         #endregion
 

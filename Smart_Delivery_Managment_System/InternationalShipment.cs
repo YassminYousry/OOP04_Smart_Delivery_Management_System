@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipment, ITrackable, IInsurable
     {
         #region Fields
         private string destinationCountry;
@@ -69,6 +69,8 @@ namespace Smart_Delivery_Managment_System
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Insurance: {CalculateInsurance()}");
+            Console.WriteLine();
         }
 
         public virtual void GenerateCustomsReport()
@@ -76,6 +78,17 @@ namespace Smart_Delivery_Managment_System
             Console.WriteLine("=== Customs Report ===");
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee}");
+        }
+
+        public string GetTrackingStatus()
+        {
+            Console.WriteLine($"Status: {TrackingCode} is {Status}");
+            return Status.ToString();
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
         }
         #endregion
     }
