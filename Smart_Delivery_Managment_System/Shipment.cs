@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    public class Shipment
+    public abstract class Shipment
     {
         #region Fields
         private string trackingCode;
@@ -68,12 +68,9 @@ namespace Smart_Delivery_Managment_System
         }
 
         // Calculated property
-        public virtual decimal EstimatedCost
+        public abstract decimal EstimatedCost
         {
-            get
-            {
-                return DeliveryFee + (Weight * 5);
-            }
+            get;
         }
         #endregion
 
@@ -131,15 +128,7 @@ namespace Smart_Delivery_Managment_System
             DeliveryFee = newFee;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight}");
-            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-        }
+        public abstract void PrintShipment();
 
         #region Method Overloading 
         public void UpdateWeight(decimal newWeight)
